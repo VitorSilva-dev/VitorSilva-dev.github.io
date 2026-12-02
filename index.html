@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vitor Santos, desenvolvedor front-end</title>
+  <meta name="description" content="Portfólio de Vitor Santos, desenvolvedor front-end: interfaces web com React, TypeScript e SAP UI5." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314213D'/><circle cx='9' cy='16' r='3' fill='%23F0B429'/><path d='M12 16h11' stroke='%23F2F4F1' stroke-width='2'/><circle cx='24' cy='16' r='3' fill='%23F2F4F1'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    // Aplica o tema salvo antes de pintar a página (evita "piscar")
+    (() => {
+      const salvo = localStorage.getItem("tema");
+      if (salvo) document.documentElement.dataset.theme = salvo;
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#topo" data-bind="nome"></a>
+      <nav aria-label="Principal">
+        <ul class="nav-links">
+          <li><a href="#trabalho">Trabalho</a></li>
+          <li><a href="#experiencia">Experiência</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar para o tema escuro">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- Abertura: nome, o que faz e o fluxo do pedido -->
+    <section class="hero wrap" id="topo" aria-labelledby="nome-titulo">
+      <p class="status" id="disponivel" hidden><span class="status-dot" aria-hidden="true"></span>Disponível para novas oportunidades</p>
+      <h1 id="nome-titulo" class="display" data-bind="nome"></h1>
+      <p class="role"><span data-bind="cargo"></span>, <span data-bind="localizacao"></span></p>
+      <p class="lede" data-bind="resumo"></p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#trabalho">Ver projetos</a>
+        <a class="btn btn-quiet" id="heroEmail" href="#contato">Enviar e-mail</a>
+      </div>
+
+      <figure class="flow" aria-labelledby="flow-legenda">
+        <figcaption id="flow-legenda" class="flow-caption"></figcaption>
+        <div class="flow-track">
+          <div class="flow-line" aria-hidden="true"><span class="flow-line-fill"></span></div>
+          <ol class="flow-steps" id="flowSteps"></ol>
+          <div class="packet" id="packet" aria-hidden="true"><span class="packet-label"></span></div>
+        </div>
+        <div class="flow-panel" id="flowPanel" aria-live="polite"></div>
+        <p class="flow-base"><span class="flow-base-title">Em todas as etapas:</span> <span id="flowBase"></span></p>
+      </figure>
+    </section>
+
+    <!-- Trabalho -->
+    <section class="section wrap" id="trabalho" aria-labelledby="trabalho-titulo">
+      <h2 id="trabalho-titulo">Trabalho</h2>
+
+      <p class="section-intro" id="trabalhoIntro"></p>
+      <div class="projects" id="projects"></div>
+    </section>
+
+    <!-- Experiência e formação -->
+    <section class="section wrap" id="experiencia" aria-labelledby="experiencia-titulo">
+      <h2 id="experiencia-titulo">Experiência</h2>
+      <div class="about" id="sobreTexto"></div>
+      <ol class="timeline" id="timeline"></ol>
+
+      <h3 class="subhead">Formação</h3>
+      <ul class="education" id="education"></ul>
+    </section>
+
+    <!-- Contato -->
+    <section class="section wrap contact" id="contato" aria-labelledby="contato-titulo">
+      <h2 id="contato-titulo">Contato</h2>
+      <p class="contact-text" id="contactText"></p>
+      <a class="contact-email" id="contactEmail" href="#"></a>
+      <ul class="contact-links" id="contactLinks"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>© <span id="ano"></span> <span data-bind="nome"></span>. Site feito com HTML, CSS e JavaScript, sem frameworks.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
