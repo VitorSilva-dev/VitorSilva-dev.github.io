@@ -354,6 +354,18 @@ ul, ol { list-style: none; }
 .subhead { font-size: var(--step-1); font-weight: 700; margin-top: var(--space-8); }
 .subhead-note { color: var(--muted); font-size: var(--step--1); margin-top: 0.25rem; }
 
+/* ---------- Aviso de apoio de IA ---------- */
+.ai-note {
+  max-width: var(--measure);
+  margin: calc(-1 * var(--space-3)) 0 var(--space-6);
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--signal);
+  background: var(--surface);
+  border-radius: 0 var(--radius-btn) var(--radius-btn) 0;
+}
+.ai-note-title { font-size: var(--step-0); font-weight: 700; }
+.ai-note-text { margin-top: 0.25rem; color: var(--muted); font-size: var(--step--1); }
+
 /* ---------- Projetos ---------- */
 .section-intro { max-width: var(--measure); color: var(--muted); margin-top: calc(-1 * var(--space-4)); margin-bottom: var(--space-6); }
 .projects { display: grid; }

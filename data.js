@@ -67,6 +67,14 @@ const PORTFOLIO = {
     "Gosto de transformar processos complexos em telas simples, e de entregar em ciclos curtos, perto do time e de quem usa o sistema.",
   ],
 
+  // Aviso de transparência exibido na seção "Trabalho" e no rodapé
+  apoioIA: {
+    titulo: "Como estes projetos foram feitos",
+    texto:
+      "Os projetos foram desenvolvidos com apoio do Claude, assistente de IA da Anthropic. Todos passaram pela minha revisão e aprovação antes de serem publicados.",
+    rodape: "Site feito com HTML, CSS e JavaScript, com apoio do Claude. Revisado e aprovado por mim.",
+  },
+
   // Projetos exibidos em "Trabalho", na ordem da lista.
   // status: "pronto" mostra os links; "em construção" mostra o aviso e esconde os links.
   // Deixe "demo" vazio quando o projeto não tiver demo ao vivo.

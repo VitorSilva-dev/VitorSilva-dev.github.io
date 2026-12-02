@@ -20,6 +20,7 @@
   // ---------- Textos simples ----------
   document.querySelectorAll("[data-bind]").forEach((n) => (n.textContent = d[n.dataset.bind]));
   $("#ano").textContent = new Date().getFullYear();
+  $("#footerNote").textContent = d.apoioIA?.rodape ?? "Site feito com HTML, CSS e JavaScript, sem frameworks.";
   $("#disponivel").hidden = !d.disponivel;
   $("#heroEmail").href = `mailto:${d.contato.email}`;
 
@@ -161,6 +162,14 @@
     prontos === d.projetos.length
       ? "Projetos pessoais com código aberto. Os que rodam no navegador têm demo ao vivo."
       : `${prontos} de ${d.projetos.length} projetos prontos, com código aberto e demo. Os demais estão em construção e entram aqui quando forem publicados.`;
+
+  // Transparência sobre o uso de IA
+  if (d.apoioIA) {
+    $("#aiNoteTitle").textContent = d.apoioIA.titulo;
+    $("#aiNote .ai-note-text").textContent = d.apoioIA.texto;
+  } else {
+    $("#aiNote").hidden = true;
+  }
 
   $("#projects").append(
     ...d.projetos.map((p, i) => {
