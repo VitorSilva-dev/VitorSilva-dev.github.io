@@ -69,7 +69,23 @@ const PORTFOLIO = {
 
   // Projetos exibidos em "Trabalho", na ordem da lista.
   // status: "pronto" mostra os links; "em construção" mostra o aviso e esconde os links.
+  // Deixe "demo" vazio quando o projeto não tiver demo ao vivo.
   projetos: [
+    {
+      titulo: "Caderneta",
+      subtitulo: "Finanças pessoais em React moderno",
+      status: "pronto",
+      texto:
+        "Mostra num relance para onde foi a renda do mês, com uma régua por categoria e um gráfico dos últimos 6 meses. Tem lançamentos com filtros guardados na URL e exclusão com Desfazer, e metas que calculam quanto guardar por mês. Roda sem back-end: uma API REST simulada com MSW responde no navegador e nos testes.",
+      ficha: [
+        ["Stack", "React 19, TypeScript (strict), Vite, React Router"],
+        ["Dados", "TanStack Query com API simulada por MSW"],
+        ["Formulários", "React Hook Form e Zod"],
+        ["Qualidade", "43 testes com Vitest e Testing Library, acessibilidade, layout até 375px"],
+      ],
+      repo: "https://github.com/VitorSilva-dev/react-financas",
+      demo: "https://vitorsilva-dev.github.io/react-financas/",
+    },
     {
       titulo: "Gestão de Pedidos",
       subtitulo: "App SAP UI5 para consultar e cadastrar pedidos",
@@ -86,44 +102,33 @@ const PORTFOLIO = {
       demo: "https://vitorsilva-dev.github.io/ui5-gestao-pedidos/",
     },
     {
-      titulo: "Projeto React",
-      subtitulo: "Aplicação web moderna com React e TypeScript",
-      status: "em construção",
+      titulo: "Planejamento de Equipe de Campo",
+      subtitulo: "Agenda de técnicos em SAP UI5 com TypeScript",
+      status: "pronto",
       texto:
-        "Um app com cara de produto real: rotas, dados de servidor com cache, formulários validados, tema claro e escuro e demo publicada sem depender de back-end.",
+        "Cada técnico é uma linha do PlanningCalendar, e os serviços podem ser criados, arrastados entre técnicos e horários e redimensionados. O app bloqueia técnicos sem a especialidade exigida, avisa sobre conflitos de horário e calcula a ocupação da semana.",
       ficha: [
-        ["Stack", "React 19, TypeScript, Vite, TanStack Query, React Hook Form e Zod"],
-        ["Dados", "API simulada com MSW, para a demo funcionar no GitHub Pages"],
-        ["Qualidade", "Vitest e Testing Library, acessibilidade e layout até 375px"],
+        ["Stack", "OpenUI5 1.148, TypeScript, UI5 Tooling 4"],
+        ["Destaques", "PlanningCalendar, arrastar e soltar, detecção de conflitos"],
+        ["Qualidade", "25 testes com QUnit e OPA5"],
+        ["Deploy", "GitHub Actions publicando no GitHub Pages"],
       ],
-      repo: "",
-      demo: "",
+      repo: "https://github.com/VitorSilva-dev/ui5-planejamento-equipe",
+      demo: "https://vitorsilva-dev.github.io/ui5-planejamento-equipe/",
     },
     {
-      titulo: "Projeto SAP CAP",
-      subtitulo: "Serviço OData V4 com app Fiori Elements",
-      status: "em construção",
+      titulo: "Central de Chamados",
+      subtitulo: "Help desk em SAP CAP com Fiori Elements",
+      status: "pronto",
       texto:
-        "Um back-end em SAP CAP com regras de negócio, ações e permissões por papel, e um app Fiori Elements gerado a partir de anotações.",
+        "API OData V4 em SAP CAP para abrir e atender chamados de TI. O prazo de SLA vem da prioridade, o status só muda por ações validadas no servidor, e cada papel (solicitante ou atendente) vê só o que pode acessar. A interface Fiori Elements é gerada por anotações. Roda localmente com um comando; o README mostra prints.",
       ficha: [
-        ["Stack", "SAP CAP (Node.js), CDS, OData V4, SQLite"],
+        ["Back-end", "SAP CAP (Node.js), CDS, OData V4"],
         ["Tela", "Fiori Elements: List Report e Object Page"],
-        ["Qualidade", "Testes com cds.test cobrindo regras e permissões"],
+        ["Segurança", "Papéis com restrições de acesso e ações validadas"],
+        ["Qualidade", "29 testes com Jest e cds.test"],
       ],
-      repo: "",
-      demo: "",
-    },
-    {
-      titulo: "Projeto SAP UI5 com TypeScript",
-      subtitulo: "Segundo app UI5, com foco no que o primeiro não mostra",
-      status: "em construção",
-      texto:
-        "Um app UI5 escrito em TypeScript com UI5 Tooling, com recursos como gráficos, filtros avançados e exportação, testado com QUnit e OPA5.",
-      ficha: [
-        ["Stack", "SAP UI5, TypeScript, UI5 Tooling"],
-        ["Qualidade", "QUnit e OPA5, publicação automática no GitHub Pages"],
-      ],
-      repo: "",
+      repo: "https://github.com/VitorSilva-dev/cap-help-desk",
       demo: "",
     },
   ],

@@ -159,7 +159,7 @@
   const prontos = d.projetos.filter((p) => p.status === "pronto").length;
   $("#trabalhoIntro").textContent =
     prontos === d.projetos.length
-      ? "Projetos pessoais com código aberto e demo publicada."
+      ? "Projetos pessoais com código aberto. Os que rodam no navegador têm demo ao vivo."
       : `${prontos} de ${d.projetos.length} projetos prontos, com código aberto e demo. Os demais estão em construção e entram aqui quando forem publicados.`;
 
   $("#projects").append(
