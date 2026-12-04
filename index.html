@@ -12,26 +12,36 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script>
-    // Aplica o tema salvo antes de pintar a página (evita "piscar")
+    // Antes de pintar a página (evita "piscar"): tema salvo e idioma.
+    // Idioma: ?lang=pt|en no endereço > última escolha > idioma do navegador.
     (() => {
       const salvo = localStorage.getItem("tema");
       if (salvo) document.documentElement.dataset.theme = salvo;
+
+      const doEndereco = new URLSearchParams(location.search).get("lang");
+      if (doEndereco === "pt" || doEndereco === "en") localStorage.setItem("idioma", doEndereco);
+      const escolhido = localStorage.getItem("idioma");
+      const navegador = (navigator.languages?.[0] || navigator.language || "").toLowerCase();
+      const lang = escolhido || (navegador.startsWith("pt") ? "pt" : "en");
+      window.PAGE_LANG = lang;
+      document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
     })();
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <a class="skip-link" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
 
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#topo" data-bind="nome"></a>
-      <nav aria-label="Principal">
+      <nav aria-label="Principal" data-i18n-aria="navLabel">
         <ul class="nav-links">
-          <li><a href="#trabalho">Trabalho</a></li>
-          <li><a href="#experiencia">Experiência</a></li>
-          <li><a href="#contato">Contato</a></li>
+          <li><a href="#trabalho" data-i18n="work">Trabalho</a></li>
+          <li><a href="#experiencia" data-i18n="experience">Experiência</a></li>
+          <li><a href="#contato" data-i18n="contact">Contato</a></li>
         </ul>
       </nav>
+      <a class="lang-toggle" id="langToggle" href="?lang=en"></a>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar para o tema escuro">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
           <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2" />
@@ -44,13 +54,13 @@
   <main id="conteudo">
     <!-- Abertura: nome, o que faz e o fluxo do pedido -->
     <section class="hero wrap" id="topo" aria-labelledby="nome-titulo">
-      <p class="status" id="disponivel" hidden><span class="status-dot" aria-hidden="true"></span>Disponível para novas oportunidades</p>
+      <p class="status" id="disponivel" hidden><span class="status-dot" aria-hidden="true"></span><span data-i18n="available">Disponível para novas oportunidades</span></p>
       <h1 id="nome-titulo" class="display" data-bind="nome"></h1>
       <p class="role"><span data-bind="cargo"></span>, <span data-bind="localizacao"></span></p>
       <p class="lede" data-bind="resumo"></p>
       <div class="actions">
-        <a class="btn btn-primary" href="#trabalho">Ver projetos</a>
-        <a class="btn btn-quiet" id="heroEmail" href="#contato">Enviar e-mail</a>
+        <a class="btn btn-primary" href="#trabalho" data-i18n="seeProjects">Ver projetos</a>
+        <a class="btn btn-quiet" id="heroEmail" href="#contato" data-i18n="sendEmail">Enviar e-mail</a>
       </div>
 
       <figure class="flow" aria-labelledby="flow-legenda">
@@ -61,13 +71,13 @@
           <div class="packet" id="packet" aria-hidden="true"><span class="packet-label"></span></div>
         </div>
         <div class="flow-panel" id="flowPanel" aria-live="polite"></div>
-        <p class="flow-base"><span class="flow-base-title">Em todas as etapas:</span> <span id="flowBase"></span></p>
+        <p class="flow-base"><span class="flow-base-title" data-i18n="allSteps">Em todas as etapas:</span> <span id="flowBase"></span></p>
       </figure>
     </section>
 
     <!-- Trabalho -->
     <section class="section wrap" id="trabalho" aria-labelledby="trabalho-titulo">
-      <h2 id="trabalho-titulo">Trabalho</h2>
+      <h2 id="trabalho-titulo" data-i18n="work">Trabalho</h2>
 
       <p class="section-intro" id="trabalhoIntro"></p>
       <aside class="ai-note" id="aiNote" aria-labelledby="aiNoteTitle">
@@ -79,17 +89,17 @@
 
     <!-- Experiência e formação -->
     <section class="section wrap" id="experiencia" aria-labelledby="experiencia-titulo">
-      <h2 id="experiencia-titulo">Experiência</h2>
+      <h2 id="experiencia-titulo" data-i18n="experience">Experiência</h2>
       <div class="about" id="sobreTexto"></div>
       <ol class="timeline" id="timeline"></ol>
 
-      <h3 class="subhead">Formação</h3>
+      <h3 class="subhead" data-i18n="education">Formação</h3>
       <ul class="education" id="education"></ul>
     </section>
 
     <!-- Contato -->
     <section class="section wrap contact" id="contato" aria-labelledby="contato-titulo">
-      <h2 id="contato-titulo">Contato</h2>
+      <h2 id="contato-titulo" data-i18n="contact">Contato</h2>
       <p class="contact-text" id="contactText"></p>
       <a class="contact-email" id="contactEmail" href="#"></a>
       <ul class="contact-links" id="contactLinks"></ul>
@@ -101,6 +111,7 @@
   </footer>
 
   <script src="data.js"></script>
+  <script src="data.en.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -92,7 +92,7 @@ const PORTFOLIO = {
         ["Qualidade", "43 testes com Vitest e Testing Library, acessibilidade, layout até 375px"],
       ],
       repo: "https://github.com/VitorSilva-dev/react-financas",
-      demo: "https://vitorsilva-dev.github.io/react-financas/",
+      demo: "https://vitorsilva-dev.github.io/react-financas/?lang=pt",
     },
     {
       titulo: "Gestão de Pedidos",
@@ -107,7 +107,7 @@ const PORTFOLIO = {
         ["Decisão", "MockServer com dados reais do Northwind, porque o serviço público não aceita CORS"],
       ],
       repo: "https://github.com/VitorSilva-dev/ui5-gestao-pedidos",
-      demo: "https://vitorsilva-dev.github.io/ui5-gestao-pedidos/",
+      demo: "https://vitorsilva-dev.github.io/ui5-gestao-pedidos/?sap-ui-language=pt",
     },
     {
       titulo: "Planejamento de Equipe de Campo",
@@ -122,7 +122,7 @@ const PORTFOLIO = {
         ["Deploy", "GitHub Actions publicando no GitHub Pages"],
       ],
       repo: "https://github.com/VitorSilva-dev/ui5-planejamento-equipe",
-      demo: "https://vitorsilva-dev.github.io/ui5-planejamento-equipe/",
+      demo: "https://vitorsilva-dev.github.io/ui5-planejamento-equipe/?sap-ui-language=pt",
     },
     {
       titulo: "Central de Chamados",

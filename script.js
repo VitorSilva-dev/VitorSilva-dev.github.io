@@ -1,6 +1,65 @@
-// Renderiza o portfólio a partir de data.js (sem frameworks)
+// Renderiza o portfólio a partir de data.js / data.en.js (sem frameworks)
 (() => {
-  const d = PORTFOLIO;
+  const lang = window.PAGE_LANG === "en" ? "en" : "pt";
+  const d = lang === "en" ? PORTFOLIO_EN : PORTFOLIO;
+
+  // Textos fixos da interface, nos dois idiomas
+  const UI = {
+    pt: {
+      title: "Vitor Santos, desenvolvedor front-end",
+      description: "Portfólio de Vitor Santos, desenvolvedor front-end: interfaces web com React, TypeScript e SAP UI5.",
+      skip: "Pular para o conteúdo",
+      navLabel: "Principal",
+      work: "Trabalho",
+      experience: "Experiência",
+      contact: "Contato",
+      education: "Formação",
+      available: "Disponível para novas oportunidades",
+      seeProjects: "Ver projetos",
+      sendEmail: "Enviar e-mail",
+      allSteps: "Em todas as etapas:",
+      mainFocus: "Foco principal",
+      stepTech: (name) => `Tecnologias da etapa ${name}`,
+      introAll: "Projetos pessoais com código aberto. Os que rodam no navegador têm demo ao vivo.",
+      introSome: (ready, total) =>
+        `${ready} de ${total} projetos prontos, com código aberto e demo. Os demais estão em construção e entram aqui quando forem publicados.`,
+      building: "Em construção",
+      openDemo: "Abrir a demo",
+      seeCode: "Ver o código no GitHub",
+      resume: "Baixar currículo (PDF)",
+      footerDefault: "Site feito com HTML, CSS e JavaScript, sem frameworks.",
+      toLight: "Alternar para o tema claro",
+      toDark: "Alternar para o tema escuro",
+      otherLang: { code: "en", label: "EN", aria: "Read this page in English" },
+    },
+    en: {
+      title: "Vitor Santos, front-end developer",
+      description: "Portfolio of Vitor Santos, front-end developer: web interfaces with React, TypeScript and SAP UI5.",
+      skip: "Skip to content",
+      navLabel: "Main",
+      work: "Work",
+      experience: "Experience",
+      contact: "Contact",
+      education: "Education",
+      available: "Open to new opportunities",
+      seeProjects: "See projects",
+      sendEmail: "Send an email",
+      allSteps: "Across every step:",
+      mainFocus: "Main focus",
+      stepTech: (name) => `Technologies for the ${name} step`,
+      introAll: "Personal open-source projects. The ones that run in the browser have a live demo.",
+      introSome: (ready, total) =>
+        `${ready} of ${total} projects ready, with open source code and a demo. The others are in progress and will be added once published.`,
+      building: "In progress",
+      openDemo: "Open the demo",
+      seeCode: "See the code on GitHub",
+      resume: "Download résumé (PDF)",
+      footerDefault: "Site built with HTML, CSS and JavaScript, no frameworks.",
+      toLight: "Switch to light theme",
+      toDark: "Switch to dark theme",
+      otherLang: { code: "pt", label: "PT", aria: "Ler esta página em português" },
+    },
+  }[lang];
   const $ = (sel) => document.querySelector(sel);
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -17,10 +76,23 @@
   };
   const externalLink = (href, text) => el("a", { href, target: "_blank", rel: "noopener" }, text);
 
+  // ---------- Idioma ----------
+  document.title = UI.title;
+  document.querySelector('meta[name="description"]')?.setAttribute("content", UI.description);
+  document.querySelectorAll("[data-i18n]").forEach((n) => (n.textContent = UI[n.dataset.i18n]));
+  document.querySelectorAll("[data-i18n-aria]").forEach((n) => n.setAttribute("aria-label", UI[n.dataset.i18nAria]));
+  const langToggle = $("#langToggle");
+  const otherUrl = new URL(location.href);
+  otherUrl.searchParams.set("lang", UI.otherLang.code);
+  Object.assign(langToggle, { href: otherUrl.pathname + otherUrl.search + otherUrl.hash, textContent: UI.otherLang.label });
+  langToggle.setAttribute("hreflang", UI.otherLang.code);
+  langToggle.setAttribute("lang", UI.otherLang.code === "en" ? "en" : "pt-BR");
+  langToggle.setAttribute("aria-label", UI.otherLang.aria);
+
   // ---------- Textos simples ----------
   document.querySelectorAll("[data-bind]").forEach((n) => (n.textContent = d[n.dataset.bind]));
   $("#ano").textContent = new Date().getFullYear();
-  $("#footerNote").textContent = d.apoioIA?.rodape ?? "Site feito com HTML, CSS e JavaScript, sem frameworks.";
+  $("#footerNote").textContent = d.apoioIA?.rodape ?? UI.footerDefault;
   $("#disponivel").hidden = !d.disponivel;
   $("#heroEmail").href = `mailto:${d.contato.email}`;
 
@@ -43,7 +115,7 @@
       el("span", { class: "node-dot", "aria-hidden": "true" }),
       el("span", { class: "node-name" }, c.nome),
       el("span", { class: "node-meta" }, c.resumo),
-      c.foco ? el("span", { class: "node-focus" }, "Foco principal") : ""
+      c.foco ? el("span", { class: "node-focus" }, UI.mainFocus) : ""
     );
     btn.addEventListener("click", () => select(i));
     stepsList.append(el("li", { class: c.foco ? "flow-step is-focus" : "flow-step" }, btn));
@@ -61,7 +133,7 @@
     panel.replaceChildren(
       el("h3", { class: "panel-title" }, camada.titulo),
       el("p", { class: "panel-text" }, camada.texto),
-      el("ul", { class: "tech-list", "aria-label": `Tecnologias da etapa ${camada.nome}` }, camada.tecnologias.map((t) => el("li", {}, t)))
+      el("ul", { class: "tech-list", "aria-label": UI.stepTech(camada.nome) }, camada.tecnologias.map((t) => el("li", {}, t)))
     );
   };
 
@@ -159,9 +231,7 @@
   // ---------- Projetos ----------
   const prontos = d.projetos.filter((p) => p.status === "pronto").length;
   $("#trabalhoIntro").textContent =
-    prontos === d.projetos.length
-      ? "Projetos pessoais com código aberto. Os que rodam no navegador têm demo ao vivo."
-      : `${prontos} de ${d.projetos.length} projetos prontos, com código aberto e demo. Os demais estão em construção e entram aqui quando forem publicados.`;
+    prontos === d.projetos.length ? UI.introAll : UI.introSome(prontos, d.projetos.length);
 
   // Transparência sobre o uso de IA
   if (d.apoioIA) {
@@ -176,15 +246,15 @@
       const id = `projeto-${i}`;
       const ready = p.status === "pronto";
       const links = el("div", { class: "actions" });
-      if (ready && p.demo) links.append(Object.assign(externalLink(p.demo, "Abrir a demo"), { className: "btn btn-primary" }));
-      if (ready && p.repo) links.append(Object.assign(externalLink(p.repo, "Ver o código no GitHub"), { className: "btn btn-quiet" }));
+      if (ready && p.demo) links.append(Object.assign(externalLink(p.demo, UI.openDemo), { className: "btn btn-primary" }));
+      if (ready && p.repo) links.append(Object.assign(externalLink(p.repo, UI.seeCode), { className: "btn btn-quiet" }));
       return el(
         "article",
         { class: ready ? "feature" : "feature is-building", "aria-labelledby": id },
         el(
           "div",
           { class: "feature-text" },
-          ready ? "" : el("p", { class: "build-status" }, "Em construção"),
+          ready ? "" : el("p", { class: "build-status" }, UI.building),
           el("h3", { id, class: "feature-title" }, p.titulo),
           el("p", { class: "feature-sub" }, p.subtitulo),
           el("p", { class: "feature-body" }, p.texto),
@@ -223,7 +293,7 @@
   const links = [
     c.linkedin && externalLink(c.linkedin, "LinkedIn"),
     c.github && externalLink(c.github, "GitHub"),
-    c.curriculo && el("a", { href: c.curriculo, download: "" }, "Baixar currículo (PDF)"),
+    c.curriculo && el("a", { href: c.curriculo, download: "" }, UI.resume),
   ].filter(Boolean);
   $("#contactLinks").append(...links.map((a) => el("li", {}, a)));
 
@@ -233,7 +303,7 @@
   const isDark = () =>
     root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   const syncToggle = () =>
-    toggle.setAttribute("aria-label", isDark() ? "Alternar para o tema claro" : "Alternar para o tema escuro");
+    toggle.setAttribute("aria-label", isDark() ? UI.toLight : UI.toDark);
   syncToggle();
   toggle.addEventListener("click", () => {
     root.dataset.theme = isDark() ? "light" : "dark";

@@ -1,56 +1,69 @@
-# Portfólio — JavaScript & SAP UI5
+# Portfólio · Vitor Santos
 
-Site estático em HTML, CSS e JavaScript puro (sem build, sem dependências).
+🇺🇸 [Read in English](README.en.md)
+
+Site pessoal de **Vitor Santos, desenvolvedor front-end** (React, TypeScript e SAP UI5), publicado em
+**https://vitorsilva-dev.github.io/** — em inglês: **https://vitorsilva-dev.github.io/?lang=en**.
+
+Feito em HTML, CSS e JavaScript puro: sem build, sem dependências, só arquivos estáticos no GitHub Pages.
+
+## O que tem
+
+- **Fluxo interativo no topo**: as etapas Tela → Serviço → Integração → Dados, com a tela em destaque (o foco do
+  trabalho). Um "pedido" percorre o fluxo ao carregar, e cada etapa abre um painel com o que faço nela
+- **Trabalho**: os projetos publicados, cada um com ficha técnica, demo e código
+- **Experiência, formação e contato**
+- **Português e inglês**, com botão PT/EN no topo
+- Tema claro/escuro, responsivo até 375px, foco visível, link "Pular para o conteúdo" e animação que respeita
+  `prefers-reduced-motion`
 
 ## Estrutura
 
-| Arquivo      | Para quê                                                        |
-|--------------|-----------------------------------------------------------------|
-| `data.js`    | **Todo o conteúdo** (nome, projetos, experiência, contatos). Edite só aqui. |
-| `index.html` | Estrutura das seções                                            |
-| `style.css`  | Visual (tema escuro/claro, responsivo)                          |
-| `script.js`  | Renderiza o conteúdo, o fluxo interativo do topo e o tema       |
-| `DESIGN.md`  | Direção visual: cores, tipografia, regras de acessibilidade      |
+| Arquivo      | Para quê                                                                 |
+|--------------|--------------------------------------------------------------------------|
+| `data.js`    | Todo o conteúdo em **português** (nome, fluxo, projetos, experiência, contatos) |
+| `data.en.js` | O mesmo conteúdo em **inglês**, com a mesma estrutura                     |
+| `index.html` | Estrutura das seções; detecta o idioma antes de pintar a página           |
+| `script.js`  | Renderiza o conteúdo, o fluxo interativo, o tema e os textos fixos nos dois idiomas |
+| `style.css`  | Visual (tokens, tema claro/escuro, responsivo)                            |
+| `DESIGN.md`  | Direção visual: cores, tipografia e regras de acessibilidade              |
 
-### Campos principais de `data.js`
+## Idiomas
 
-- `fluxo.camadas`: as quatro etapas do fluxo do topo (Tela, Serviço, Integração, Dados), com texto e tecnologias de cada uma.
-- `destaque`: o projeto principal e sua ficha técnica.
-- `projetos`: próximos projetos. Use `status: "planejado"` até publicar; depois `"pronto"` com `repo`/`demo`.
+O idioma vem de `?lang=pt` ou `?lang=en` no endereço; sem isso, da última escolha salva no navegador e, por fim, do
+idioma do navegador (português para quem usa português, inglês para os demais). Os links de demo da versão em
+inglês já abrem cada app em inglês.
+
+Para mudar um texto, edite o mesmo campo em `data.js` e em `data.en.js`.
+
+### Campos principais
+
+- `fluxo.camadas`: as quatro etapas do topo; `foco: true` marca a etapa principal
+- `projetos`: lista de projetos. `status: "pronto"` mostra os links; `"em construção"` mostra o aviso e esconde os links.
+  Deixe `demo` vazio quando o projeto não tiver demo ao vivo
+- `apoioIA`: o aviso de que os projetos foram feitos com apoio do Claude e revisados por mim
 
 ## Rodar localmente
 
-```powershell
+```bash
 python -m http.server 5500
 ```
 
 Depois abra http://localhost:5500 (ou use a extensão *Live Server* do VS Code).
 
-## Publicar grátis no GitHub Pages
+## Publicar
 
-1. Crie um repositório chamado `seu-usuario.github.io`.
-2. Envie estes arquivos para a raiz do repositório.
-3. Em **Settings → Pages**, escolha a branch `main` / pasta `/ (root)`.
-4. Em ~1 minuto o site estará em `https://seu-usuario.github.io`.
+O repositório se chama `VitorSilva-dev.github.io`, então o GitHub Pages publica na raiz do domínio a partir da
+branch `main`. Para atualizar:
 
-## Checklist antes de divulgar
+```bash
+git add -A
+git commit -m "Atualiza portfólio"
+git push
+```
 
-- [ ] Trocar nome, cargo, resumo e textos em `data.js`
-- [ ] Colocar links reais de GitHub, LinkedIn e e-mail
-- [ ] Substituir os projetos de exemplo pelos seus (ou construí-los — veja abaixo)
-- [ ] Adicionar `curriculo.pdf` e preencher `contato.curriculo`
-- [ ] Cada repositório de projeto com README, prints/GIF e instruções para rodar
+O site se atualiza um ou dois minutos depois.
 
-## Ideias de projetos para mostrar SAP UI5 publicamente
+## Como foi feito
 
-Código de cliente normalmente não pode ser publicado, então vale criar projetos próprios:
-
-1. **App Fiori Freestyle com OData público** — use o serviço Northwind
-   (`https://services.odata.org/V2/Northwind/Northwind.svc/`) com padrão master-detail,
-   roteamento, formatadores, i18n e busca. Mostra o essencial de UI5.
-2. **Fiori Elements (List Report + Object Page)** com CAP/Node.js e dados mockados —
-   mostra que você entende anotações e CDS.
-3. **Controle customizado** reutilizável publicado no npm, com testes QUnit/OPA5.
-4. **Demo ao vivo**: apps OpenUI5 podem ser hospedados no GitHub Pages carregando o UI5 via CDN
-   (`https://sdk.openui5.org/resources/sap-ui-core.js`) — coloque o link no campo `demo`.
-5. **Projeto JS puro** (sem framework) para provar domínio de JavaScript fora do UI5.
+Desenvolvido com apoio do Claude (assistente de IA da Anthropic), com revisão e aprovação minhas.
