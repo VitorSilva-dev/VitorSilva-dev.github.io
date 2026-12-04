@@ -84,12 +84,13 @@ const PORTFOLIO = {
       subtitulo: "Finanças pessoais em React moderno",
       status: "pronto",
       texto:
-        "Mostra num relance para onde foi a renda do mês, com uma régua por categoria e um gráfico dos últimos 6 meses. Tem lançamentos com filtros guardados na URL e exclusão com Desfazer, e metas que calculam quanto guardar por mês. Roda sem back-end: uma API REST simulada com MSW responde no navegador e nos testes.",
+        "Mostra num relance para onde foi a renda do mês, com uma régua por categoria e um gráfico dos últimos 6 meses. Tem lançamentos com filtros guardados na URL e exclusão com Desfazer, e metas que calculam quanto guardar por mês. Aceita lançamentos em dólar com a cotação do dia (editável) e, em inglês, mostra tudo convertido para dólar. Roda sem back-end: uma API REST simulada com MSW responde no navegador e nos testes.",
       ficha: [
         ["Stack", "React 19, TypeScript (strict), Vite, React Router"],
         ["Dados", "TanStack Query com API simulada por MSW"],
         ["Formulários", "React Hook Form e Zod"],
-        ["Qualidade", "43 testes com Vitest e Testing Library, acessibilidade, layout até 375px"],
+        ["Moedas", "Real e dólar, cotação da AwesomeAPI com reserva offline"],
+        ["Qualidade", "55 testes com Vitest e Testing Library, acessibilidade, layout até 375px"],
       ],
       repo: "https://github.com/VitorSilva-dev/react-financas",
       demo: "https://vitorsilva-dev.github.io/react-financas/?lang=pt",

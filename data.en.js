@@ -78,12 +78,13 @@ const PORTFOLIO_EN = {
       subtitulo: "Personal finance in modern React",
       status: "pronto",
       texto:
-        "Shows at a glance where the month's income went, with a bar split by category and a chart of the last 6 months. It has transactions with filters kept in the URL and delete with Undo, plus savings goals that calculate how much to save each month. It runs without a back-end: a mocked REST API built with MSW answers in the browser and in the tests.",
+        "Shows at a glance where the month's income went, with a bar split by category and a chart of the last 6 months. It has transactions with filters kept in the URL and delete with Undo, plus savings goals that calculate how much to save each month. It accepts transactions in US dollars at today's (editable) exchange rate, and in English it shows everything converted to dollars. It runs without a back-end: a mocked REST API built with MSW answers in the browser and in the tests.",
       ficha: [
         ["Stack", "React 19, TypeScript (strict), Vite, React Router"],
         ["Data", "TanStack Query with an API mocked by MSW"],
         ["Forms", "React Hook Form and Zod"],
-        ["Quality", "43 tests with Vitest and Testing Library, accessibility, layout down to 375px"],
+        ["Currencies", "Reais and US dollars, rate from AwesomeAPI with an offline fallback"],
+        ["Quality", "55 tests with Vitest and Testing Library, accessibility, layout down to 375px"],
       ],
       repo: "https://github.com/VitorSilva-dev/react-financas",
       demo: "https://vitorsilva-dev.github.io/react-financas/?lang=en",
